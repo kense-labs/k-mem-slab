@@ -1,0 +1,10 @@
+package {
+    name = "mem_slab"
+    version = "0.1.0"
+    license = "MIT"
+}
+dependencies {}
+dev_dependencies {}
+build { entry = "mem_slab.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
