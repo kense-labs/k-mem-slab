@@ -1,6 +1,6 @@
 package {
     name = "mem_slab"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K1002 K 定长槽分配器 (系统互操作 / 内存管理)"
