@@ -5,14 +5,14 @@ struct Pool {
     id:          i64     = 0, width: i64 = 0, stride: i64 = 0, capacity: i64 = 0, used: i64 = 0, peak: i64 = 0,
     generations: i64[64] = [0; 64], sizes: i64[64] = [0; 64], data: u8[4096] = [0; 4096],
 }
-fn init(p: Pool&, width: i64, alignment: i64, count: i64, id: i64) -> bool {
+inline fn init(p: Pool&, width: i64, alignment: i64, count: i64, id: i64) -> bool {
     if p.id != 0 || id <= 0 || width < 1 || width > 4096 || count < 1 || count > 64 { return false; }
     if alignment < 1 || alignment > 4096 || (alignment & (alignment - 1)) != 0 { return false; }
     let stride = (width + alignment - 1) / alignment * alignment;
     if stride * count > 4096 { return false; }
     p = Pool { id: id, width: width, stride: stride, capacity: count, .. }; return true;
 }
-fn slab_diagnostic(rc: i64) -> const u8[:] {
+inline fn slab_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "invalid size"; } if rc == 2 { return "exhausted"; } return "stale slot";
 }
 fn alloc_slot(p: Pool&, n: i64, out: Slot&) -> i64 {
